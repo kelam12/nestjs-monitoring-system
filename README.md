@@ -1,22 +1,54 @@
+# nestjs-monitoring-system
 
-# How To Monitor a Distributed System with a NestJS Application
+Monitoring application availability and dependency health is critical in distributed environments like Kubernetes clusters. This project provides robust health checking and metrics collection to ensure service reliability and user experience.
 
-Nowadays it is very important to monitor your application for availability (for example in a Kubernetes cluster) and ensure that all dependencies are achievable in order to provide the user with a maximum experience.
+**Project Structure**
+```
+apps/               - Backend and frontend applications
+libs/api-interfaces - Shared interfaces and types
+data/grafana/       - Grafana configuration
+tools/              - Development utilities
+```
 
-Additionally it is quite important to check dependencies of a service (e.g. a database or authorization system) and report their unhealtiness.
+**Key Features**
+- Health checks for service dependencies (databases, auth systems, etc.)
+- Custom metrics collection with gauge support
+- Prometheus integration for metrics scraping
+- Grafana dashboards for visualization
+- Frontend application to display monitoring data
 
-## Run the project
+**Getting Started**
 
-Run `npm install` to install all dependencies
+**Local Development**
+```bash
+npm install
+nx serve api        # Start backend (port 3333)
+nx serve frontend   # Start frontend (port 4200)
+```
 
-Run `nx serve api` for starting the backend application
+**Access Points**
+- Metrics endpoint: http://localhost:3333/api/v1/metrics
+- Health checks: http://localhost:3333/api/v1/health
+- Frontend: http://localhost:4200
 
-Run `nx serve frontend` for starting the frontend part
+**Docker Deployment**
+```bash
+docker-compose up   # Start Prometheus and Grafana containers
+```
 
-Default URLs are `http://localhost:3333/api/v1/metrics` for metrics and `http://localhost:3333/api/v1/health` for the healthcheck
+**Monitoring Stack**
+- Backend: NestJS application with health checks
+- Metrics: Prometheus for collection and storage
+- Visualization: Grafana dashboards
+- Frontend: Angular application for monitoring interface
 
-To use the frontend part you need to enter `http://localhost:4200/`
+**Use Cases**
+- Kubernetes cluster monitoring
+- Dependency health verification
+- Service availability tracking
+- Custom metrics collection and visualization
 
-## Docker Compose
-
-Run `docker-compose up` for starting Prometheus and Grafana container
+**Recent Updates**
+- Added gauge support for custom metrics
+- Improved frontend consumption of monitoring data
+- Enhanced Grafana and Prometheus configurations
